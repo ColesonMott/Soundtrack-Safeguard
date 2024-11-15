@@ -3,10 +3,14 @@ from openai import OpenAI
 OPENAI_API_KEY = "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"
 client = OpenAI(api_key=OPENAI_API_KEY)
 
+track = None
+artist = None
+
 def main():
-    inputted_song = input("Please enter the song you would like to check: ")
-    inputted_artist = input("Please enter the artist of the song (you can this leave blank): ")
-    user_input = f"'{inputted_song}' by {inputted_artist}"
+    global track, artist
+    track = input("Please enter the song you would like to check: ")
+    aritst = input("Please enter the artist of the song (you can this leave blank): ")
+    user_input = f"'{track}' by {aritst}"
     response = client.chat.completions.create(
         model="gpt-4o",
         messages=[
